@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Поймай квадрат</title>
+<style>
+body {
+  background: #202638;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 30px;
+}
+
+#game {
+  width: 500px;
+  height: 350px;
+  background: #ffffff;
+  margin: 20px auto;
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+#square {
+  width: 45px;
+  height: 45px;
+  background: #e87952;
+  position: absolute;
+  cursor: pointer;
+  border-radius: 8px;
+  display: none;
+}
+
+button {
+  padding: 12px 25px;
+  background: #6b9bdb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Поймай квадрат!</h1>
+<p>Очки: <span id="score">0</span></p>
+<p>Время: <span id="time">30</span> сек.</p>
+
+<div id="game">
+  <div id="square"></div>
+</div>
+
+<button onclick="startGame()">Начать игру</button>
+
+<h2 id="message"></h2>
+
+<script>
+let score = 0;
+let time = 30;
+let timer;
+
+const square = document.getElementById("square");
+const game = document.getElementById("game");
+
+function moveSquare() {
+  const x = Math.random() * (game.clientWidth - 45);
+  const y = Math.random() * (game.clientHeight - 45);
+
+  square.style.left = x + "px";
+  square.style.top = y + "px";
+}
+
+square.onclick = function() {
+  score++;
+  document.getElementById("score").textContent = score;
+  moveSquare();
+};
+
+function startGame() {
+  clearInterval(timer);
+
+  score = 0;
+  time = 30;
+
+  document.getElementById("score").textContent = score;
+  document.getElementById("time").textContent = time;
+  document.getElementById("message").textContent = "";
+
+  square.style.display = "block";
+  moveSquare();
+
+  timer = setInterval(function() {
+    time--;
+    document.getElementById("time").textContent = time;
+
+    if (time <= 0) {
+      clearInterval(timer);
+      square.style.display = "none";
+      document.getElementById("message").textContent =
+        "Игра окончена! Твой результат: " + score;
+    }
+  }, 1000);
+}
+</script>
+
+</body>
+</html>
